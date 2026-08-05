@@ -1,0 +1,4 @@
+华南理工大学 软件工程 本科大二 宣梦浩 邮箱1342248741@qq.com GitHub d_dreamer 
+求职作品集：先暂不填，等我整理。
+技术栈：c++，ue5，houdini，blender，hlsl，Blueprint可视化脚本，材质系统，渲染管线，程序化生成。
+之前无实习经历。
