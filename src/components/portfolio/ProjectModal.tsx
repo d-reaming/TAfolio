@@ -40,12 +40,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.images.length > 0 ? (
           <div className="flex gap-3 p-6 pb-0 overflow-x-auto">
             {project.images.map((img, i) => (
-              <img
-                key={i}
-                src={img}
-                alt={`${project.title} 截图 ${i + 1}`}
-                className="h-48 rounded-lg object-cover flex-shrink-0 shadow-md"
-              />
+              <a key={img} href={img} target="_blank" rel="noopener noreferrer"
+                aria-label={`打开原图：${project.title} 截图 ${i + 1}`}
+                className="flex-shrink-0 cursor-zoom-in rounded-lg">
+                <img src={img} alt={`${project.title} 截图 ${i + 1}`}
+                  className="h-48 w-auto max-w-none rounded-lg shadow-md" />
+              </a>
             ))}
           </div>
         ) : project.thumbnail ? (

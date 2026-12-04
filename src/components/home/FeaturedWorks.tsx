@@ -37,10 +37,12 @@ export default function FeaturedWorks() {
               style={{ transitionDelay: `${i * 100}ms` }}
             >
               <div className="bg-white border border-ink/5 rounded-lg p-6 h-full hover:border-gold/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                <div className="w-12 h-12 bg-ink/5 rounded-lg flex items-center justify-center mb-4 group-hover:bg-gold/10 transition-colors">
-                  <div className="text-gold font-display text-lg font-bold">
-                    {project.title.charAt(0)}
-                  </div>
+                <div className="aspect-video mb-4 bg-ink/5 rounded-lg overflow-hidden flex items-center justify-center">
+                  {project.thumbnail ? (
+                    <img src={project.thumbnail} alt="" loading="lazy" className="h-full w-full object-cover" />
+                  ) : (
+                    <span className="text-gold font-display text-2xl">Strafe</span>
+                  )}
                 </div>
                 <p className="text-xs text-gold uppercase tracking-wider mb-2">{project.course}</p>
                 <h3 className="font-display text-lg font-semibold text-ink mb-2 group-hover:text-gold transition-colors">

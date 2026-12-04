@@ -1,4 +1,5 @@
-import { Mail, Github, Linkedin, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { Mail, Github, Linkedin } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { personalInfo } from '../../data/personal';
 
@@ -6,10 +7,21 @@ export default function ContactInfo() {
   const { ref, isVisible } = useScrollReveal();
   const { contact } = personalInfo;
 
+  const [copyStatus, setCopyStatus] = useState('');
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopyStatus('邮箱已复制');
+    } catch {
+      setCopyStatus('请选中上方邮箱地址手动复制');
+    }
+  }
+
   const items = [
     {
       icon: <Mail size={20} />,
-      label: '邮箱',
+      label: '发邮件',
       value: contact.email,
       href: `mailto:${contact.email}`,
     },
@@ -83,6 +95,10 @@ export default function ContactInfo() {
               </div>
             </a>
           )}
+        </div>
+        <div className="mt-4 flex items-center gap-3">
+          <button type="button" onClick={copyEmail} className="rounded border border-ink/20 bg-white px-4 py-2 text-sm hover:border-gold">复制邮箱</button>
+          <span role="status" className="text-sm text-ink-light">{copyStatus}</span>
         </div>
       </div>
     </section>
