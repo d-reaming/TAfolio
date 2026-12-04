@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { projects } from '../../data/projects';
 
-const featuredIds = ['shellfur', 'anime-stocking', 'water', 'realtime-3dgs'];
+const featuredIds = ['estuary', 'ashley-material', 'ashley-strafe', 'lava-study', 'tissue-eyes'];
 const featured = projects.filter((p) => featuredIds.includes(p.id));
 
 export default function FeaturedWorks() {
@@ -26,11 +26,11 @@ export default function FeaturedWorks() {
           <div className="gold-line mx-auto mt-6" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map((project, i) => (
             <Link
               key={project.id}
-              to="/portfolio"
+              to={`/portfolio?project=${project.id}`}
               className={`group block transition-all duration-700 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}

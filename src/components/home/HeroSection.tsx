@@ -61,12 +61,12 @@ export default function HeroSection() {
             查看作品集
             <ArrowRight size={18} />
           </Link>
-          <Link
-            to="/about"
+          <a
+            download href={import.meta.env.BASE_URL + "resume.pdf"}
             className="inline-flex items-center gap-2 border border-paper-dark/30 hover:border-gold text-paper-dark hover:text-gold font-medium px-8 py-3 rounded transition-all duration-300"
           >
-            了解更多
-          </Link>
+            下载简历 PDF
+          </a>
         </div>
       </div>
 

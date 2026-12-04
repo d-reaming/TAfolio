@@ -87,6 +87,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.detailedDescription}
           </p>
 
+          {project.videoUrl && (
+            <iframe src={project.videoUrl} title={project.title} allowFullScreen
+              className="aspect-video w-full mb-6 rounded-lg" />
+          )}
+
           {/* Outcomes */}
           {project.outcomes.length > 0 && (
             <div className="mb-8">

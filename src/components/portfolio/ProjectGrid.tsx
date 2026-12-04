@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import type { Project } from '../../types';
 import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
@@ -8,7 +8,8 @@ interface ProjectGridProps {
 }
 
 export default function ProjectGrid({ projects }: ProjectGridProps) {
-  const [selected, setSelected] = useState<Project | null>(null);
+  const [params, setParams] = useSearchParams();
+  const selected = projects.find(project => project.id === params.get('project'));
 
   return (
     <>
@@ -18,13 +19,13 @@ export default function ProjectGrid({ projects }: ProjectGridProps) {
             key={project.id}
             project={project}
             index={i}
-            onClick={() => setSelected(project)}
+            onClick={() => setParams({ project: project.id })}
           />
         ))}
       </div>
 
       {selected && (
-        <ProjectModal project={selected} onClose={() => setSelected(null)} />
+        <ProjectModal project={selected} onClose={() => setParams({})} />
       )}
     </>
   );

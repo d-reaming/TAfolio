@@ -1,6 +1,95 @@
 import type { Project } from '../types';
 
 export const projects: Project[] = [
+{
+  "id": "estuary",
+  "title": "环境材质与天气系统",
+  "course": "Unity",
+  "category": "渲染",
+  "description": "在 Unity 中搭建从清水河道到外海的连续场景，让水面、沙滩、草地与天空响应同一套天气参数。",
+  "detailedDescription": "在 Unity 中搭建从清水河道到外海的连续场景，让水面、沙滩、草地与天空响应同一套天气参数。",
+  "thumbnail": "/TAfolio/images/studies/estuary-1.webp",
+  "images": [
+    "/TAfolio/images/studies/estuary-1.webp",
+    "/TAfolio/images/studies/estuary-2.webp",
+    "/TAfolio/images/studies/estuary-3.webp"
+  ],
+  "outcomes": [
+    "河水与外海　按水深计算河水吸收与散射，以同一波场驱动水面折射和河床焦散。河口渐变接入 Crest 海面，表现风浪、白沫与岸边浅水。",
+    "沙滩与植被　模拟沙面吸水、积水和蒸发，以世界空间纹理记录左右脚印。按地形覆盖生成草簇，用叶尖权重控制风摆幅度。",
+    "云雾与天气　分条更新体积云散射图集，在局部海域沿视线积分雾层。通过天气配置和 24 小时关键帧联动雨纹、湿沙、风力与分枝闪电。"
+  ],
+  "semester": "2026"
+},
+{
+  "id": "ashley-material",
+  "title": "二次元人物材质渲染",
+  "course": "UE5",
+  "category": "Shader",
+  "description": "基于既有模型与贴图，在 UE5 重建皮肤、眼睛、头发与服装的光照响应。",
+  "detailedDescription": "基于既有模型与贴图，在 UE5 重建皮肤、眼睛、头发与服装的光照响应。",
+  "thumbnail": "/TAfolio/images/studies/ashley-material-1.webp",
+  "images": [
+    "/TAfolio/images/studies/ashley-material-1.webp",
+    "/TAfolio/images/studies/ashley-material-2.webp",
+    "/TAfolio/images/studies/ashley-material-3.webp"
+  ],
+  "outcomes": [
+    "脸部与皮肤　用手绘分区控制肤色明暗，结合面部 SDF 与刘海投影塑造转光时的阴影边界，独立控制鼻侧高光、鼻影与下唇亮部。",
+    "眼睛与服装　分层处理角膜反光、虹膜视差与下缘焦散，让反光随光向和视角移动。服装将可调底色与引擎反射混合，保留不同面料的高光差异。",
+    "头发与流焰　为背光发片保留底色，在发束中段与末梢挂接火焰序列和短拖尾。以预乘混合控制半透明焰体，让窄亮纹沿卷焰移动。"
+  ],
+  "semester": "2026"
+},
+{
+  "id": "ashley-strafe",
+  "title": "六向 Strafe 移动系统",
+  "course": "UE5",
+  "category": "动画",
+  "description": "用已有动作素材搭建六向移动动画蓝图，让角色保持面向并响应侧移、斜移和连续转向。",
+  "detailedDescription": "用已有动作素材搭建六向移动动画蓝图，让角色保持面向并响应侧移、斜移和连续转向。",
+  "thumbnail": "",
+  "images": [],
+  "outcomes": [
+    "方向切换　按移动来向划分左右方向区间，衔接斜向与纯侧移姿态。在独立试玩中检查左右切换，右前转纯右时骨架偏转实测 45°。",
+    "状态衔接　复用前向素材处理起步与停步，叠加程序化跳跃和冲刺姿态。通过跟随镜头及鼠标环绕检查原地转身与九种运动状态。"
+  ],
+  "semester": "2026"
+},
+{
+  "id": "lava-study",
+  "title": "分形叠加材质",
+  "course": "UE5 / HLSL",
+  "category": "Shader",
+  "description": "以多尺度旋转波构造熔岩高度场，同时驱动表面起伏与裂隙发光。",
+  "detailedDescription": "以多尺度旋转波构造熔岩高度场，同时驱动表面起伏与裂隙发光。",
+  "thumbnail": "/TAfolio/images/studies/lava-study-1.webp",
+  "images": [
+    "/TAfolio/images/studies/lava-study-1.webp"
+  ],
+  "outcomes": [
+    "高度与法线　迭代叠加 30 层旋转余弦波，用上一层的正弦偏移扭曲下一层采样，形成折叠纹路。由高度场的屏幕导数恢复表面法线。",
+    "裂隙发光　比较前五层与完整高度场，提取低谷并分出暗红余烬和高亮熔芯。按像素覆盖范围衰减细波，抑制远处纹理闪烁。"
+  ],
+  "semester": "2026"
+},
+{
+  "id": "tissue-eyes",
+  "title": "脉动血管与眼球视差材质",
+  "course": "UE5 / HLSL",
+  "category": "Shader",
+  "description": "用程序化血管、眼睑和眼内视差表现肉膜表面的起伏、眨眼与湿润反光。",
+  "detailedDescription": "用程序化血管、眼睑和眼内视差表现肉膜表面的起伏、眨眼与湿润反光。",
+  "thumbnail": "/TAfolio/images/studies/lava-study-2.webp",
+  "images": [
+    "/TAfolio/images/studies/lava-study-2.webp"
+  ],
+  "outcomes": [
+    "血管与组织　用扰动曲线生成主血管与侧枝，让脉冲沿管线传播，同步改变管径和表面隆起。分层混合皮下暗色、浅表血丝与湿润粗糙度。",
+    "眼睑与视差　以独立相位控制三处眼睑开合，用径向函数生成虹膜纤维。根据观察方向偏移虹膜，并透过瞳孔采样深层丝状结构。"
+  ],
+  "semester": "2026"
+},
   {
     id: "realtime-3dgs",
     title: "基于 Unity 3D Gaussian Splatting 的实时动态交互与簇级破碎系统",
@@ -30,93 +119,12 @@ export const projects: Project[] = [
       "基于UE5材质系统与Blueprint实现的Shell Fur多层毛发渲染，通过程序化生成的壳层纹理模拟真实毛发的体积感与光影效果。",
     detailedDescription:
       "使用 UE5 材质编辑器与 Blueprint 构建的多层 Shell Fur 毛发渲染系统。通过沿模型法线方向叠加多个半透明壳层，配合程序化生成的 Height Map 和 Noise Texture，模拟毛发的体积感、密度变化和光影穿透效果。\n\n支持毛发长度、密度、颜色渐变、风力扰动等参数的实时调节。通过 Dynamic Material Instance 可在运行时切换不同毛发风格（短毛/长毛/绒毛）。",
-    thumbnail: "/images/ShellFur.png",
-    images: ["/images/ShellFur.png"],
+    thumbnail: "/TAfolio/images/ShellFur.png",
+    images: ["/TAfolio/images/ShellFur.png"],
     outcomes: [
       "纯材质+蓝图实现，无需第三方插件",
       "多层Shell叠加模拟真实毛发体积感",
       "运行时参数实时调节与风格切换",
-    ],
-    semester: "2024",
-    links: [],
-  },
-  {
-    id: "anime-stocking",
-    title: "Procedural Stocking Material System",
-    course: "个人项目 / Technical Artist",
-    category: "Shader",
-    description:
-      "基于 UE5 Material 与 Custom HLSL 实现的程序化袜物材质系统，支持黑色长袜、白色棉袜、湿润袜等材质实例，带姿态驱动褶皱和 Wet/Dirt/Damage 状态系统。",
-    detailedDescription:
-      "基于 UE5 Material 与 Custom HLSL 实现可复用袜物材质系统，支持黑色半透明长袜、白色棉袜、湿润袜等多种材质实例。\n\n程序化生成织物纹理、袜口罗纹、厚度 Mask、拉伸 Mask 与破损 Mask，减少对手绘贴图的依赖。\n\n实现半透明袜物皮肤透色逻辑，通过 BaseOpacity、Thickness、Stretch 与 SkinTint 参数控制袜子厚薄、透肤和拉伸变薄效果。\n\n构建 AnkleBend / KneeBend 姿态驱动褶皱系统，混合程序化 wrinkle normal，模拟脚踝和膝盖运动中的布料堆积与拉伸。\n\n实现 Wet / Dirt / Damage 状态系统，运行时同步影响 BaseColor、Opacity、Roughness、Specular、Normal 与 Fuzz Rim。\n\n使用 Blueprint 创建 Dynamic Material Instance，通过键盘输入实时切换材质预设、调节动态参数并展示 DebugMode。",
-    thumbnail: "/images/Procedural Anime Stocking Material System1.png",
-    images: [
-      "/images/Procedural Anime Stocking Material System1.png",
-      "/images/Procedural Anime Stocking Material System2.png",
-    ],
-    outcomes: [
-      "纯程序化生成纹理，零手绘贴图依赖",
-      "6种材质预设一键切换 + Debug 可视化",
-      "姿态驱动褶皱系统，支持脚踝和膝盖弯曲",
-      "Wet/Dirt/Damage 三状态实时联调",
-    ],
-    semester: "2025",
-    links: [],
-  },
-  {
-    id: "water",
-    title: "Water Shader 水面渲染",
-    course: "个人项目 / Technical Artist",
-    category: "VFX",
-    description:
-      "UE5材质与蓝图实现的多层水面渲染Shader，支持焦散、SSR反射、深度渐变和交互波纹，适用于开放世界场景。",
-    detailedDescription:
-      "基于 UE5 材质编辑器与 Blueprint 构建的完整水面渲染方案。使用多层法线混合模拟水面波动，通过 SceneDepth 实现浅水区透明度渐变和岸边泡沫效果。\n\n集成 Screen Space Reflection 与 Planar Reflection 混合方案，在保证画质的同时控制性能开销。支持交互波纹（通过 Render Target 传递扰动源）和动态焦散效果。",
-    thumbnail: "/images/Water shader.png",
-    images: ["/images/Water shader.png"],
-    outcomes: [
-      "多层法线混合实现真实水面波动",
-      "SSR + Planar Reflection 混合方案",
-      "交互波纹与动态焦散效果",
-    ],
-    semester: "2024",
-    links: [],
-  },
-  {
-    id: "character-render",
-    title: "Character Render 角色渲染",
-    course: "个人项目 / Technical Artist",
-    category: "Shader",
-    description:
-      "UE5蓝图与材质系统实现的完整角色渲染管线，包含PBR皮肤材质、各向异性高光和后期调色，打造高品质角色表现。",
-    detailedDescription:
-      "使用 UE5 材质编辑器与 Blueprint 搭建的角色渲染管线。基于 PBR 工作流实现皮肤次表面散射近似、各向异性高光（头发/丝绸材质）和角色 RIM Light 边缘光效果。\n\n通过 Post Process Volume 与 LUT 实现风格化调色，支持多种光照环境下的角色表现一致性。全链路使用 Blueprint 进行参数管理和材质实例切换。",
-    thumbnail: "",
-    images: [],
-    outcomes: [
-      "PBR皮肤SSS近似方案",
-      "各向异性高光 + RIM Light 边缘光",
-      "Post Process LUT 风格化调色",
-    ],
-    semester: "2024",
-    links: [],
-  },
-  {
-    id: "hair",
-    title: "Maya XGen 毛发制作",
-    course: "个人项目 / Technical Artist",
-    category: "DCC",
-    description:
-      "使用 Maya XGen 完成角色毛发、胡须和眉毛的完整制作流程，掌握Guide线控制、Clumping、Cutting和Noise调制等核心技巧。",
-    detailedDescription:
-      "使用 Maya XGen Interactive Grooming 工具集完成角色毛发制作全流程。从 Guide 线放置与控制开始，掌握密度贴图、区域遮罩、Clumping（簇集）、Cutting（修剪）、Noise（噪点）等核心修饰技巧。\n\n完成毛发材质渲染设置（Arnold Renderer），包括毛发颜色渐变（Ramp）、粗细控制（Taper）和半透明效果。同时具备将 XGen 毛发导出为 Alembic 缓存并在 UE5 中使用的经验。",
-    thumbnail: "",
-    images: [],
-    outcomes: [
-      "XGen Guide线控制与区域遮罩",
-      "Clumping / Cutting / Noise 全方位修饰",
-      "Arnold 毛发材质渲染",
-      "XGen → Alembic → UE5 工作流",
     ],
     semester: "2024",
     links: [],
