@@ -1,44 +1,55 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ArrowLeft, ArrowRight, ArrowDown } from 'lucide-react';
 import { imageUrl, slides, projectPath } from '../../data/projects';
 import { personalInfo as me } from '../../data/personal';
 import { PlayReel } from '../Reel';
+import NightSea from './NightSea';
 
 export default function HeroSection() {
   const [index, setIndex] = useState(0);
-  const slide = slides[index];
+  const total = slides.length + 1;
+  const slide = slides[index - 1];
   const location = useLocation();
   function move(by: number) {
-    setIndex(current => (current + by + slides.length) % slides.length);
+    setIndex(i => (i + by + total) % total);
   }
 
-  return <section className={'hero hero-' + slide.id} aria-label="作品精选轮播">
-    <div className="hero-art" key={slide.id}>
-      <img width={1280} height={720} src={imageUrl(slide.hero!.image)} alt={slide.title + ' · ' + (slide.shots.find(shot => shot.image === slide.hero!.image)?.title ?? '实机画面')} />
-    </div>
+  return <section className={'hero hero-' + (slide?.id ?? 'cover')} aria-label="首页及精选作品">
+    <NightSea active={!slide} />
     <div className="shell hero-content">
-      <div className="hero-bio">
-        <p className="eyebrow">Technical Artist</p>
+      <div className={slide ? 'sr-only' : 'hero-bio'}>
+        <p className="eyebrow">Technical Artist Portfolio</p>
         <h1>{me.name}</h1>
-        <p className="role">{me.title}实习<span> / </span>实时渲染与角色材质</p>
-        <p className="school">{me.school} <i /> {me.major} <i /> 2028 届</p>
-        <div className="hero-actions">
+        <p className="byline"><span>{me.realName}</span><i />{me.title}</p>
+        {!slide && <div className="hero-actions">
           <PlayReel />
-          <Link className="button outline" to="/portfolio">浏览作品 <ArrowRight size={17} /></Link>
-        </div>
+          <Link className="browse-link" to="/portfolio">浏览作品 <ArrowRight size={19} /></Link>
+        </div>}
       </div>
-      <div className="slide-controls">
-        <div className="slide-label" aria-live="polite" aria-atomic="true">
-          <span className="counter">0{index + 1} <span>/ 0{slides.length}</span></span>
-          <Link to={projectPath(slide.id)} state={{ background: location }}>
-            {slide.title}<ArrowUpRight size={16} />
+      {slide && <div className="hero-study" key={slide.id}>
+        <div className="hero-art">
+          <img src={imageUrl(slide.hero!.image)} alt={slide.title} />
+        </div>
+        <div className="study-info">
+          <p className="eyebrow">{slide.tools.join(' / ')}</p>
+          <h2>{slide.title}</h2>
+          <Link className="browse-link" to={projectPath(slide.id)} state={{ background: location }}>
+            查看项目 <ArrowUpRight size={18} />
           </Link>
         </div>
-        <div className="arrows">
-          <button className="icon-button" aria-label="上一幅作品" onClick={() => move(-1)}><ChevronLeft size={19} /></button>
-          <button className="icon-button" aria-label="下一幅作品" onClick={() => move(1)}><ChevronRight size={19} /></button>
-        </div>
+      </div>}
+      <button className="scroll-down" aria-label="下滑查看精选作品" onClick={() => {
+        const section = document.getElementById('featured');
+        section?.focus({ preventScroll: true });
+        section?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }}><ArrowDown size={21} /></button>
+      <div className="slide-controls">
+        <button aria-label="上一幅作品" onClick={() => move(-1)}><ArrowLeft size={21} /></button>
+        <span aria-live="polite" aria-atomic="true">
+          <span className="sr-only">{slide?.title ?? '首页'}，</span>0{index + 1}<i />0{total}
+        </span>
+        <button aria-label="下一幅作品" onClick={() => move(1)}><ArrowRight size={21} /></button>
       </div>
     </div>
   </section>;

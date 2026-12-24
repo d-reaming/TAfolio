@@ -15,29 +15,31 @@ export default function AboutPage() {
   const location = useLocation();
   return <div className="shell inner-page">
     <section className="about-intro">
-      <div>
-        <p className="eyebrow">About me</p>
-        <h1>你好，我是{me.name}</h1>
-        <p className="lead">我在{me.school}读{me.major}，目前大三，正在寻找技术美术实习。我的作品主要围绕实时渲染、角色材质与动画系统。</p>
-        <p className="lead">我喜欢在引擎里拆开看一个效果。做河口时，我用同一套波浪计算水面折射和河床焦散。做角色时，我固定镜头、转动主光，逐层检查面部阴影和眼睛里的反光。</p>
+      <div className="profile">
+        <p className="eyebrow">About</p>
+        <h1>{me.name}</h1>
+        <p className="profile-name">{me.realName} <i /> {me.title}</p>
+        <p className="lead">{me.school} · {me.major}专业大三在读<br />求职方向&emsp;技术美术实习</p>
         <div className="hero-actions">
-          <a className="button solid" href={me.resume} download="宣梦浩_技术美术简历.pdf"><Download size={17} /> 下载简历</a>
+          <a className="rule-link" href={me.resume} download={me.download}><Download size={16} /> 下载简历</a>
           <Link className="text-link" to="/contact">联系我 <ArrowRight size={17} /></Link>
         </div>
       </div>
       <figure className="about-image">
         <img src={imageUrl('actor')} alt="侧光下的二次元角色材质" />
-        <figcaption>二次元人物材质渲染 · UE5</figcaption>
+        <figcaption>二次元人物材质渲染&emsp;/&emsp;UE5</figcaption>
       </figure>
     </section>
     <section className="about-details">
       <div className="education">
+        <p className="eyebrow">Education</p>
         <h2>教育背景</h2>
         <p className="meta">{me.period}</p>
         <h3>{me.school}</h3>
         <p>{me.major} · 本科 · 广州</p>
       </div>
       <div>
+        <p className="eyebrow">Practice</p>
         <h2>技术与项目</h2>
         {skills.map(([name, tools, id]) => {
           const project = projects.find(p => p.id === id)!;

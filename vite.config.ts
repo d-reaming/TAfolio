@@ -22,7 +22,7 @@ function projectPreviews(): Plugin {
           if (!existsSync('public/images/' + file + '.webp')) this.error('Missing project image: ' + file);
         }
         const route = base + '#' + projectPath(p.id);
-        const title = escape(p.title) + ' · 宣梦浩 · 技术美术作品集';
+        const title = escape(p.title) + ' · d-reaming · 技术美术作品集';
         const description = escape(p.description);
         const image = publicSite + 'images/studies/' + p.cover + '.webp';
         const page = 'projects/' + p.id + '/';

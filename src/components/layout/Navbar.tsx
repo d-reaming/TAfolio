@@ -35,12 +35,12 @@ export default function Navbar() {
 
   return <header className="topbar" ref={header}>
     <div className="shell topbar-inner">
-      <Link className="brand" to="/" aria-label="宣梦浩作品集首页">
+      <Link className="brand" to="/" aria-label={personalInfo.name + " 作品集首页"}>
         <img src={import.meta.env.BASE_URL + 'favicon.svg'} alt="" width={40} height={36} />
-        <span>TAfolio</span>
+        <span>{personalInfo.name}</span>
       </Link>
       <div className="nav-actions">
-        <a className="resume-nav" href={personalInfo.resume} download="宣梦浩_技术美术简历.pdf">
+        <a className="resume-nav" href={personalInfo.resume} download={personalInfo.download}>
           <Download size={16} />下载简历
         </a>
         <button className="icon-button menu-toggle" ref={trigger} aria-expanded={expanded}

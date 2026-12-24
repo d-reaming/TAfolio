@@ -1,5 +1,7 @@
 export const personalInfo = {
-  name: '宣梦浩',
+  name: 'd-reaming',
+  realName: '宣梦浩',
+  download: 'd-reaming_技术美术简历.pdf',
   title: '技术美术',
   school: '华南理工大学',
   major: '软件工程',

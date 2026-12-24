@@ -4,11 +4,14 @@ import { featured } from '../../data/projects';
 import ProjectGrid from '../portfolio/ProjectGrid';
 
 export default function FeaturedWorks() {
-  return <section className="shell featured">
+  return <section id="featured" tabIndex={-1} className="shell featured">
     <div className="section-heading">
-      <h2>精选作品 <span lang="en">Selected Works</span></h2>
-      <Link to="/portfolio" className="text-link">查看全部作品 <ArrowUpRight size={18} /></Link>
+      <p className="eyebrow">Selected Works</p>
+      <h2>精选作品</h2>
     </div>
     <ProjectGrid projects={featured} featured />
+    <div className="more-works">
+      <Link to="/portfolio" className="rule-link">查看全部作品 <ArrowUpRight size={17} /></Link>
+    </div>
   </section>;
 }

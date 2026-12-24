@@ -27,7 +27,10 @@ export default function PortfolioPage({ missing }: { missing: boolean }) {
     </section>
     <section className="collection">
       <div className="section-heading">
-        <h1>作品集 <small aria-live="polite" aria-atomic="true">{shown.length} 项作品</small></h1>
+        <div className="collection-title">
+          <h1>作品集</h1>
+          <small aria-live="polite" aria-atomic="true">{String(shown.length).padStart(2, '0')} 项</small>
+        </div>
         <FilterBar active={category} onChange={value => {
           if (value !== category) setSearch(value === '全部' ? {} : { category: value }, { replace: true, state: { filter: true } });
         }} />

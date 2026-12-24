@@ -29,7 +29,7 @@ function Site() {
   const heading = project?.title ?? (projectId ? '未找到作品' : (titles[location.pathname] ?? '未找到页面'));
 
   useLayoutEffect(() => {
-    document.title = (heading ? heading + ' · ' : '') + '宣梦浩 · 技术美术作品集';
+    document.title = (heading ? heading + ' · ' : '') + 'd-reaming · 技术美术作品集';
   }, [heading]);
 
   useLayoutEffect(() => {

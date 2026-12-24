@@ -41,7 +41,7 @@ export function PlayReel({ chapters: parts }: { chapters?: Chapter[] }) {
         <Play size={13} fill="currentColor" />{c.title}<span>{timecode(c.at)}</span>
       </button>)}
     </div> : <button className="button solid" onClick={() => setStart(0)}>
-      <Play size={16} fill="currentColor" />播放作品集锦 <span className="duration">{personalInfo.duration}</span>
+      <span className="play-icon"><Play size={13} strokeWidth={1.5} fill="currentColor" /></span>播放作品集锦 <span className="duration">{personalInfo.duration}</span>
     </button>}
     {start !== null && <Reel start={start} onClose={() => setStart(null)} />}
   </>;
