@@ -1,0 +1,157 @@
+/* Each dialog owns a scroll area, keeping the title and exit available at any depth. */
+.dialog {
+  width: min(1200px, 94vw);
+  max-width: none;
+  padding: 0;
+  border: 1px solid #ffffff24;
+  border-radius: 17px;
+  background: #131821;
+  color: var(--ink);
+  max-height: 91vh;
+  max-height: 91dvh;
+  box-shadow: 0 22px 100px #000a;
+  overflow: hidden;
+}
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog::backdrop { background: #06090ee0; backdrop-filter: blur(7px); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; flex: none; min-height: 76px; padding: 12px 25px 12px 32px; gap: 20px; border-bottom: 1px solid var(--line); background: #171c25; }
+.dialog-head h2 { margin-right: auto; font-size: clamp(19px, 1.7vw, 26px); }
+.dialog .close { background: #303846; border-color: #ffffff38; }
+.dialog .close:hover { background: #444e5f; }
+.dialog .copy-button, .contact .copy-button { color: var(--gold); font-size: 14px; min-height: 40px; }
+.dialog .copy-button:hover, .contact .copy-button:hover { color: var(--warm); }
+.dialog-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #515d6f transparent; }
+.project-body { display: grid; grid-template-columns: minmax(0, 1.49fr) minmax(315px, 1fr); gap: clamp(24px, 2.55vw, 42px); padding: 32px; align-items: start; }
+.project-text { min-width: 0; }
+.project-text h3 { font-size: 17px; }
+.project-text .tools { color: var(--gold); font-size: 14px; letter-spacing: .055em; font-weight: 600; }
+.project-role { margin-top: 12px; line-height: 1.9; font-size: 16px; }
+.watch { margin: 24px 0; }
+.chapter-buttons { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
+.chapter-buttons button { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; padding: 0 12px; min-height: 41px; color: var(--warm); background: #efcb8910; border: 1px solid #efcb8945; border-radius: 7px; }
+.chapter-buttons button:hover { background: #efcb8922; border-color: var(--gold); }
+.chapter-buttons span { font-size: 13px; font-variant-numeric: tabular-nums; opacity: .85; }
+.details, .credit { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 24px; }
+.details h3, .credit h3 { margin-bottom: 16px; }
+.details h4 { font-size: 15px; color: var(--ink); margin: 18px 0 5px; font-weight: 600; }
+.details h4::before { content: ""; display: inline-block; width: 5px; height: 5px; background: var(--gold); margin: 0 9px 3px 0; transform: rotate(45deg); }
+.details p, .credit p { line-height: 1.85; font-size: 15px; color: var(--soft); }
+.credit { margin-bottom: 18px; }
+.credit h3 { margin-bottom: 10px; }
+.credit p { color: var(--muted); font-size: 14px; }
+.credit a { overflow-wrap: anywhere; }
+.project-visual { min-width: 0; }
+@media (min-width: 901px) and (min-height: 930px) {
+  .project-visual { position: sticky; top: 22px; }
+}
+.frame { isolation: isolate; position: relative; width: 100%; aspect-ratio: 16 / 9; background: #06080c; border-radius: 10px; overflow: hidden; }
+.frame.portrait { aspect-ratio: 4 / 3; }
+.frame img { width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.frame .after { position: absolute; inset: 0; }
+.frame .zoom { position: absolute; bottom: 12px; right: 12px; background: #0c121cd9; width: 37px; height: 37px; border-radius: 7px; }
+.frame .zoom:hover { background: #343c49; }
+.frame input { position: absolute; inset: 0; padding: 0; margin: 0; opacity: 0; width: 100%; height: 100%; cursor: ew-resize; touch-action: pan-y; }
+.frame:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.divider { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: white; box-shadow: 0 0 5px #0007; }
+.divider svg { width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: white; color: #161d23; position: absolute; left: 1px; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 2px 12px #0006; }
+.before-label, .after-label { position: absolute; top: 12px; color: #fff; font-size: 12px; background: #0a1019cf; padding: 3px 9px; border-radius: 5px; }
+.before-label { left: 12px; }
+.after-label { right: 12px; }
+.gallery-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 15px 0 10px; }
+.gallery-caption p { font-size: 15px; font-weight: 600; }
+.gallery-caption span { font-weight: 500; font-size: 13px; color: var(--gold); font-variant-numeric: tabular-nums; margin-right: 14px; }
+.gallery-caption .icon-button { border-color: #ffffff30; width: 37px; height: 37px; }
+.caption { font-size: 14px; line-height: 1.8; color: var(--soft); }
+.shot-list { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 19px; }
+.shot-list button { min-height: 38px; padding: 5px 11px; color: var(--soft); border: 1px solid #313948; border-radius: 6px; font-size: 13px; }
+.shot-list button:hover { border-color: var(--muted); }
+.shot-list button[aria-pressed="true"] { color: var(--gold); background: #efcb8910; border-color: #efcb8990; }
+.shot-list svg { margin-right: 5px; }
+.direction-demo { display: flex; align-items: center; gap: 17px; margin-top: 24px; padding: 15px; background: #0e1119; border-radius: 10px; }
+.direction-demo h3 { font-size: 16px; }
+.direction-demo svg { width: 34%; max-width: 185px; }
+.direction-demo p { color: var(--soft); font-size: 14px; margin-top: 8px; }
+.direction-demo input { display: block; margin: 6px 0; width: 100%; height: 28px; accent-color: var(--gold); }
+.direction-demo output { color: var(--gold); font-size: 14px; font-variant-numeric: tabular-nums; }
+.dialog.large-dialog { width: min(96vw, 1750px); height: 95vh; height: 95dvh; max-height: 95dvh; background: #06080c; }
+.large-dialog .gallery-caption { margin: 0; gap: 18px; }
+.large-dialog .frame { flex: 1; min-height: 0; aspect-ratio: auto; border-radius: 0; }
+.large-dialog .caption { background: var(--panel); padding: 13px 24px; }
+.dialog.reel-dialog { width: min(1024px, 95vw, 126vh); }
+.player { position: relative; aspect-ratio: 16 / 9; background: black; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.chapter-list { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; padding: 18px 22px 22px; }
+.chapter-list button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 4px; background: #1e2530; border: 1px solid transparent; min-height: 42px; font-size: 14px; border-radius: 6px; }
+.chapter-list button:hover { border-color: #ffffff4a; }
+.chapter-list span { font: 13px/1.3 "Segoe UI", sans-serif; color: var(--gold); font-variant-numeric: tabular-nums; }
+.chapter-list [aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+
+@media (max-width: 960px) {
+  .chapter-list { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .dialog.project-dialog { width: min(690px, 96vw); }
+  .project-body { display: flex; flex-direction: column; gap: 0; padding: 22px; }
+  .project-visual, .project-text, .project-visual .gallery { width: 100%; }
+  .project-visual, .gallery { display: contents; }
+  .frame { order: 0; }
+  .gallery-caption { order: 1; }
+  .caption { order: 2; }
+  .shot-list { order: 3; }
+  .direction-demo { order: 4; width: 100%; }
+  .project-text { display: contents; }
+  .project-text .watch { order: 3; margin: 16px 0 0; }
+  .project-text .watch h3 { font-size: 14px; }
+  .project-text .watch .chapter-buttons { margin-top: 8px; }
+  .project-text .tools { order: 4; margin-top: 22px; }
+  .project-text .project-role { order: 5; }
+  .project-visual .direction-demo { order: 6; }
+  .project-text .details, .project-text .credit, .project-text > .text-link { order: 7; }
+  .project-text .tools { font-size: 13px; }
+  .project-role { font-size: 15px; line-height: 1.8; margin-top: 8px; }
+  .watch { margin-block: 18px; }
+  .dialog-head { min-height: 64px; padding: 10px 18px; gap: 16px; }
+  .dialog-head h2 { font-size: 19px; }
+  .large-dialog .gallery-caption { order: 0; }
+}
+@media (max-width: 610px) {
+  .dialog, .dialog.project-dialog, .dialog.large-dialog, .dialog.reel-dialog { width: 100%; max-width: none; max-height: 100vh; max-height: 100dvh; margin: auto; border-radius: 0; border: none; }
+  .dialog.project-dialog, .dialog.large-dialog { height: 100vh; height: 100dvh; }
+  .dialog-head { min-height: 61px; padding: max(10px, env(safe-area-inset-top)) 14px 10px 16px; gap: 10px; }
+  .dialog-head h2 { font-size: 17px; }
+  .dialog .close { width: 39px; height: 39px; }
+  .dialog .copy-button { flex: none; gap: 4px; font-size: 12px; }
+  .dialog .external { font-size: 13px; gap: 3px; }
+  .project-body { padding: 16px 16px max(25px, env(safe-area-inset-bottom)); }
+  .gallery-caption { margin: 10px 0 8px; width: 100%; }
+  .gallery-caption p { font-size: 14px; }
+  .shot-list { margin-top: 13px; gap: 7px; }
+  .shot-list button { padding: 3px 9px; min-height: 35px; font-size: 12px; }
+  .caption { font-size: 13px; }
+  .frame.portrait { aspect-ratio: 1; }
+  .frame .zoom { right: 8px; bottom: 8px; width: 35px; height: 35px; }
+  .chapter-buttons { gap: 8px; }
+  .chapter-buttons button { font-size: 13px; padding-inline: 9px; gap: 6px; }
+  .chapter-buttons span { font-size: 12px; }
+  .chapter-list { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; padding: 12px; }
+  .chapter-list button { font-size: 13px; }
+  .dialog.large-dialog .gallery-caption { width: auto; gap: 10px; }
+  .large-dialog .caption { padding-inline: 15px; }
+  .direction-demo { gap: 11px; padding: 12px; }
+  .direction-demo svg { width: 37%; }
+  .direction-demo p, .direction-demo output { font-size: 12px; }
+}
+@media (max-width: 400px) {
+  .dialog-head h2 { font-size: 16px; }
+  .project-dialog .copy-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+  .project-dialog .copy-button[data-feedback] span { position: fixed; top: 68px; left: 50%; width: auto; height: auto; transform: translateX(-50%); padding: 8px 14px; border: 1px solid #ffffff40; border-radius: 8px; background: #171c25; z-index: 2; }
+  .project-dialog .copy-button { width: 36px; height: 38px; }
+  .dialog-head { gap: 6px; }
+  .chapter-list button { gap: 5px; padding-inline: 1px; }
+  .shot-list { gap: 5px; }
+  .shot-list button { padding-inline: 7px; }
+  .before-label, .after-label { top: 8px; font-size: 11px; }
+  .direction-demo { flex-direction: column; }
+  .direction-demo svg { width: 145px; }
+  .direction-demo > div { width: 100%; }
+}

@@ -1,79 +1,45 @@
-import { Link } from 'react-router-dom';
-import { ChevronDown, ArrowRight } from 'lucide-react';
-import { personalInfo } from '../../data/personal';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowUpRight, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { imageUrl, slides, projectPath } from '../../data/projects';
+import { personalInfo as me } from '../../data/personal';
+import { PlayReel } from '../Reel';
 
 export default function HeroSection() {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-ink">
-      {/* Background pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, #c9a96e 1px, transparent 0)`,
-          backgroundSize: '40px 40px',
-        }}
-      />
+  const [index, setIndex] = useState(0);
+  const slide = slides[index];
+  const location = useLocation();
+  function move(by: number) {
+    setIndex(current => (current + by + slides.length) % slides.length);
+  }
 
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink/40" />
-
-      {/* Decorative elements */}
-      <div className="absolute top-20 right-[15%] w-20 h-20 border border-gold/20 rounded-full animate-float" />
-      <div
-        className="absolute bottom-32 left-[10%] w-16 h-16 border border-gold/10 rounded-full animate-float"
-        style={{ animationDelay: '2s' }}
-      />
-
-      <div className="container relative z-10 text-center">
-        <div className="animate-slide-up">
-          <p className="text-gold text-sm md:text-base font-medium tracking-[0.3em] uppercase mb-6">
-            Technical Artist Portfolio
-          </p>
+  return <section className={'hero hero-' + slide.id} aria-label="作品精选轮播">
+    <div className="hero-art" key={slide.id}>
+      <img width={1280} height={720} src={imageUrl(slide.hero!.image)} alt={slide.title + ' · ' + (slide.shots.find(shot => shot.image === slide.hero!.image)?.title ?? '实机画面')} />
+    </div>
+    <div className="shell hero-content">
+      <div className="hero-bio">
+        <p className="eyebrow">Technical Artist</p>
+        <h1>{me.name}</h1>
+        <p className="role">{me.title}实习<span> / </span>实时渲染与角色材质</p>
+        <p className="school">{me.school} <i /> {me.major} <i /> 2028 届</p>
+        <div className="hero-actions">
+          <PlayReel />
+          <Link className="button outline" to="/portfolio">浏览作品 <ArrowRight size={17} /></Link>
         </div>
-
-        <div
-          className="animate-slide-up mb-6"
-          style={{ animationDelay: '0.15s', animationFillMode: 'backwards' }}
-        >
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-paper leading-tight">
-            {personalInfo.name}
-          </h1>
-        </div>
-
-        <div
-          className="animate-slide-up mb-10"
-          style={{ animationDelay: '0.3s', animationFillMode: 'backwards' }}
-        >
-          <div className="gold-line mx-auto mb-4" />
-          <p className="text-paper-dark/80 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed">
-            {personalInfo.title}
-          </p>
-        </div>
-
-        <div
-          className="animate-slide-up flex flex-wrap items-center justify-center gap-4"
-          style={{ animationDelay: '0.45s', animationFillMode: 'backwards' }}
-        >
-          <Link
-            to="/portfolio"
-            className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-ink font-medium px-8 py-3 rounded transition-all duration-300"
-          >
-            查看作品集
-            <ArrowRight size={18} />
+      </div>
+      <div className="slide-controls">
+        <div className="slide-label" aria-live="polite" aria-atomic="true">
+          <span className="counter">0{index + 1} <span>/ 0{slides.length}</span></span>
+          <Link to={projectPath(slide.id)} state={{ background: location }}>
+            {slide.title}<ArrowUpRight size={16} />
           </Link>
-          <a
-            download href={import.meta.env.BASE_URL + "resume.pdf"}
-            className="inline-flex items-center gap-2 border border-paper-dark/30 hover:border-gold text-paper-dark hover:text-gold font-medium px-8 py-3 rounded transition-all duration-300"
-          >
-            下载简历 PDF
-          </a>
+        </div>
+        <div className="arrows">
+          <button className="icon-button" aria-label="上一幅作品" onClick={() => move(-1)}><ChevronLeft size={19} /></button>
+          <button className="icon-button" aria-label="下一幅作品" onClick={() => move(1)}><ChevronRight size={19} /></button>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <ChevronDown size={28} className="text-paper-dark/40" />
-      </div>
-    </section>
-  );
+    </div>
+  </section>;
 }

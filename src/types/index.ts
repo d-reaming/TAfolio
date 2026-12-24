@@ -1,57 +1,25 @@
+export type Chapter = { at: number; title: string };
+
+export interface Shot {
+  image: string;
+  title: string;
+  caption: string;
+  compare?: { image: string; left: string; right: string };
+}
+
 export interface Project {
   id: string;
   title: string;
-  course: string;
-  category: string;
+  category: '渲染' | 'Shader' | '动画' | '工具开发';
+  tools: string[];
   description: string;
-  detailedDescription: string;
-  thumbnail: string;
-  images: string[];
-  videoUrl?: string;          // B站/YouTube 嵌入链接
-  outcomes: string[];
-  semester: string;
-  links?: {
-    label: string;
-    url: string;
-  }[];
-}
-
-export interface Skill {
-  name: string;
-  level: number;
-  category: string;
-}
-
-export interface Experience {
   role: string;
-  course: string;
-  period: string;
-  description: string;
-  highlights: string[];
-}
-
-export interface Education {
-  school: string;
-  degree: string;
-  major: string;
-  period: string;
-}
-
-export interface ContactInfo {
-  email: string;
-  github: string;
-  linkedin?: string;
-  wechat?: string;
-}
-
-export interface PersonalInfo {
-  name: string;
-  title: string;
-  avatar: string;
-  bio: string;
-  showreelUrl?: string;       // 作品集统一Showreel视频链接 (B站/YouTube embed)
-  skills: Skill[];
-  experiences: Experience[];
-  education: Education[];
-  contact: ContactInfo;
+  cover: string;
+  featured?: number;
+  hero?: { order: number; image: string };
+  chapters?: Chapter[];
+  shots: Shot[];
+  notes: [string, string][];
+  credit: string;
+  source?: { url: string; label: string };
 }

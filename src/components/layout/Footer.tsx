@@ -1,51 +1,18 @@
-import { Github, Linkedin, Mail } from 'lucide-react';
-import { personalInfo } from '../../data/personal';
+import { ArrowUp, Github, Mail } from 'lucide-react';
+import { personalInfo as me } from '../../data/personal';
 
 export default function Footer() {
-  const { contact } = personalInfo;
-
-  return (
-    <footer className="bg-ink text-paper-dark py-12">
-      <div className="container">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-center md:text-left">
-            <p className="font-display text-lg text-paper mb-1">TAfolio</p>
-            <p className="text-sm text-paper-dark/70">
-              Technical Artist Portfolio &copy; {new Date().getFullYear()}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-6">
-            <a
-              href={`mailto:${contact.email}`}
-              className="text-paper-dark/70 hover:text-gold transition-colors"
-              aria-label="Email"
-            >
-              <Mail size={20} />
-            </a>
-            <a
-              href={contact.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-paper-dark/70 hover:text-gold transition-colors"
-              aria-label="GitHub"
-            >
-              <Github size={20} />
-            </a>
-            {contact.linkedin && (
-              <a
-                href={contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-paper-dark/70 hover:text-gold transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={20} />
-              </a>
-            )}
-          </div>
-        </div>
+  return <footer className="footer">
+    <div className="shell footer-inner">
+      <span>© {new Date().getFullYear()} {me.name} <span className="footer-en"> / Technical Artist</span></span>
+      <div className="footer-links">
+        <a href={'mailto:' + me.email}><Mail size={16} />{me.email}</a>
+        <a href={me.github} target="_blank" rel="noreferrer"><Github size={16} />GitHub</a>
+        <button type="button" className="icon-button" onClick={() => {
+          window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+          document.getElementById('main')?.focus({ preventScroll: true });
+        }} aria-label="回到顶部"><ArrowUp size={17} /></button>
       </div>
-    </footer>
-  );
+    </div>
+  </footer>;
 }

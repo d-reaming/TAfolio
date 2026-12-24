@@ -1,73 +1,57 @@
-import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Download, Menu, X } from 'lucide-react';
+import { personalInfo } from '../../data/personal';
 
-const links = [
-  { to: '/', label: '首页' },
-  { to: '/portfolio', label: '作品集' },
-  { to: '/about', label: '关于我' },
-  { to: '/contact', label: '联系' },
-];
+const links = [['/', '首页'], ['/portfolio', '作品集'], ['/about', '关于我'], ['/contact', '联系我']];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const location = useLocation();
+  const header = useRef<HTMLElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
 
-  const isActive = (path: string) =>
-    location.pathname === path
-      ? 'text-gold'
-      : 'text-ink-light hover:text-gold';
+  useEffect(() => { setExpanded(false); }, [location.key]);
+  useEffect(() => {
+    if (!expanded) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setExpanded(false);
+        trigger.current?.focus();
+      }
+    }
+    function outside(event: Event) {
+      if (!header.current?.contains(event.target as Node)) setExpanded(false);
+    }
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+    };
+  }, [expanded]);
 
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-paper/80 backdrop-blur-md border-b border-ink/5">
-      <div className="container flex items-center justify-between h-16">
-        <Link
-          to="/"
-          className="font-display text-xl font-semibold tracking-wide text-ink hover:text-gold transition-colors"
-        >
-          TAfolio
-        </Link>
-
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={`${isActive(link.to)} text-sm font-medium tracking-wider uppercase transition-colors`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-
-        {/* Mobile toggle */}
-        <button
-          className="md:hidden p-2 text-ink-light"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
+  return <header className="topbar" ref={header}>
+    <div className="shell topbar-inner">
+      <Link className="brand" to="/" aria-label="宣梦浩作品集首页">
+        <img src={import.meta.env.BASE_URL + 'favicon.svg'} alt="" width={40} height={36} />
+        <span>TAfolio</span>
+      </Link>
+      <div className="nav-actions">
+        <a className="resume-nav" href={personalInfo.resume} download="宣梦浩_技术美术简历.pdf">
+          <Download size={16} />下载简历
+        </a>
+        <button className="icon-button menu-toggle" ref={trigger} aria-expanded={expanded}
+          aria-controls="site-links" aria-label={expanded ? '收起导航' : '展开导航'} onClick={() => setExpanded(!expanded)}>
+          {expanded ? <X /> : <Menu />}
         </button>
       </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <div className="md:hidden border-t border-ink/5 bg-paper animate-fade-in">
-          <div className="container flex flex-col gap-4 py-6">
-            {links.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setOpen(false)}
-                className={`${isActive(link.to)} text-base font-medium transition-colors`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-    </nav>
-  );
+      <nav id="site-links" className={expanded ? 'open' : ''} aria-label="主要导航">
+        {links.map(([to, label]) => <NavLink key={to} end to={to}
+          onClick={() => setExpanded(false)}>{label}</NavLink>)}
+      </nav>
+    </div>
+  </header>;
 }
