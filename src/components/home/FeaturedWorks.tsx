@@ -4,6 +4,7 @@ import { featured } from '../../data/projects';
 import ProjectGrid from '../portfolio/ProjectGrid';
 
 export default function FeaturedWorks() {
+  if (!featured.length) return null;
   return <section id="featured" tabIndex={-1} className="shell featured">
     <div className="section-heading">
       <p className="eyebrow">Selected Works</p>

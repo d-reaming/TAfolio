@@ -1,0 +1,60 @@
+{
+  "id": "road-generator",
+  "order": 80,
+  "title": "Houdini 程序化道路生成",
+  "category": "工具开发",
+  "tools": [
+    "Houdini",
+    "VEX",
+    "HDA"
+  ],
+  "cover": "road",
+  "description": "从一条中心曲线生成贴合地形的道路，在弯道自动增加采样密度。",
+  "role": "我用 SOP 节点和 VEX 串起曲线重采样、地形投影、截面定向与道路成形，并将流程封装成可复用的 HDA。",
+  "shots": [
+    {
+      "image": "road",
+      "title": "地形贴合",
+      "caption": "红色道路沿坡面延伸，弯道跟随输入曲线改变方向。"
+    },
+    {
+      "image": "road-bend",
+      "title": "曲线调节",
+      "caption": "俯视同一个弯道。对比左侧控制点的位置，观察中心曲线与红色路面如何一同改变。",
+      "compare": {
+        "image": "road-plan",
+        "left": "调整前",
+        "right": "调整后"
+      }
+    },
+    {
+      "image": "road-edit",
+      "title": "坡道侧视",
+      "caption": "沿道路方向观察起伏，检查路面和地形之间是否出现悬空或穿插。"
+    },
+    {
+      "image": "road-graph",
+      "title": "工程视图",
+      "caption": "原始 Houdini 工作视图，左侧查看生成结果，右侧检查节点与参数。"
+    }
+  ],
+  "notes": [
+    [
+      "直线与弯道分开采样",
+      "以 NURBS 曲线为中心线，通过 VEX 根据方向变化调整采样间距。弯道增加截面以保留形状，直线段减少冗余点。"
+    ],
+    [
+      "先贴地，再确定截面朝向",
+      "通过 minpos 在输入地形上寻找最近位置，用四元数 orient 记录沿线的截面朝向，减少坡面变化时路面翻转的情况。"
+    ],
+    [
+      "从曲线得到实体道路",
+      "用 Sweep 沿曲线扫出路面，再以 PolyExtrude 增加厚度。将曲线和地形作为独立输入，修改路线后沿节点链重新生成。"
+    ]
+  ],
+  "credit": "画面来自 Houdini 原始工程录屏，展示曲线驱动的贴地路面生成。",
+  "skill": {
+    "name": "程序化建模",
+    "tools": "Houdini · SOP · VEX · HDA"
+  }
+}

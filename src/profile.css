@@ -17,7 +17,7 @@
 .education p:not(.eyebrow) { color: var(--muted); font-size: 15px; }
 .education p.meta { margin: 32px 0 12px; color: var(--gold); font-size: 16px; font-family: var(--serif); font-weight: 600; font-variant-numeric: lining-nums; letter-spacing: .075em; }
 .education h3 { font-size: 21px; line-height: 1.5; margin-bottom: 6px; }
-.skill-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.skill-row { overflow-wrap: anywhere; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); }
 .skill-row:first-of-type { padding-top: 6px; }
 .skill-row strong { font: 550 18px/1.35 var(--cn); letter-spacing: .045em; }
 .skill-row small { display: block; color: var(--muted); margin-top: 4px; font-size: 14px; }

@@ -5,10 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "studio": "vite --mode studio --host 127.0.0.1 --port 5186 --strictPort --open /TAfolio/studio/",
+    "check:works": "node scripts/check-works.mjs",
+    "test:works": "node --test scripts/works.test.mjs",
     "build": "tsc -b && vite build",
-    "lint": "eslint src --ext .ts,.tsx",
+    "lint": "eslint src studio --ext .ts,.tsx",
     "preview": "vite preview",
-    "check": "tsc --noEmit",
+    "check": "node scripts/check-works.mjs && tsc --noEmit",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },

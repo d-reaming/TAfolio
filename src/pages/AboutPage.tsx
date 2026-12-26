@@ -3,13 +3,7 @@ import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { personalInfo as me } from '../data/personal';
 import { imageUrl, projects, projectPath } from '../data/projects';
 
-const skills = [
-  ['环境渲染', 'Unity · HLSL · Crest', 'estuary'],
-  ['角色着色', 'UE5 · 材质编辑器 · HLSL', 'ashley-material'],
-  ['角色动画', 'C++ · 动画蓝图 · Orientation Warping', 'ashley-strafe'],
-  ['GPU 交互', 'Unity · Compute Shader · 3DGS', 'realtime-3dgs'],
-  ['程序化建模', 'Houdini · SOP · VEX · HDA', 'road-generator'],
-];
+const skills = projects.filter(p => p.skill);
 
 export default function AboutPage() {
   const location = useLocation();
@@ -41,10 +35,10 @@ export default function AboutPage() {
       <div>
         <p className="eyebrow">Practice</p>
         <h2>技术与项目</h2>
-        {skills.map(([name, tools, id]) => {
-          const project = projects.find(p => p.id === id)!;
+        {skills.map(project => {
+          const { id, skill } = project;
           return <Link key={id} to={projectPath(id)} state={{ background: location }} className="skill-row">
-            <span><strong>{name}</strong><small>{tools}</small></span>
+            <span><strong>{skill!.name}</strong><small>{skill!.tools}</small></span>
             <span>{project.title} <ArrowUpRight size={17} /></span>
           </Link>;
         })}

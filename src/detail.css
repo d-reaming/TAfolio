@@ -15,20 +15,20 @@
 .dialog[open] { display: flex; flex-direction: column; }
 .dialog::backdrop { background: #0b1229ca; backdrop-filter: blur(7px); }
 .dialog-head { display: flex; align-items: center; justify-content: space-between; flex: none; min-height: 76px; padding: 12px 25px 12px 32px; gap: 20px; border-bottom: 1px solid var(--line); background: var(--paper); }
-.dialog-head h2 { margin-right: auto; font-size: clamp(19px, 1.7vw, 26px); }
+.dialog-head h2 { overflow-wrap: anywhere; margin-right: auto; font-size: clamp(19px, 1.7vw, 26px); }
 .dialog .close { background: var(--ink); border-color: var(--ink); color: #fff; }
 .dialog .close:hover { background: var(--gold); border-color: var(--gold); }
 .dialog .copy-button, .contact .copy-button { color: var(--gold); font-size: 14px; min-height: 40px; }
 .dialog .copy-button:hover, .contact .copy-button:hover { color: var(--ink); }
 .dialog-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #bcb6ac transparent; }
 .project-body { display: grid; grid-template-columns: minmax(0, 1.49fr) minmax(315px, 1fr); gap: clamp(24px, 2.55vw, 42px); padding: 32px; align-items: start; }
-.project-text { min-width: 0; }
+.project-text, .project-visual, .large-dialog, .chapter-list button { overflow-wrap: anywhere; min-width: 0; }
 .project-text h3 { font-size: 20px; letter-spacing: .07em; }
 .project-text .tools { color: var(--gold); font-size: 14px; letter-spacing: .055em; font-weight: 600; }
 .project-role { margin-top: 12px; line-height: 1.9; font-size: 16px; }
 .watch { margin: 24px 0; }
 .chapter-buttons { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
-.chapter-buttons button { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; padding: 0 12px; min-height: 41px; color: #795722; background: #f5f0e5; border: 1px solid #dbcdb2; border-radius: 3px; }
+.chapter-buttons button { max-width: 100%; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; padding: 0 12px; min-height: 41px; color: #795722; background: #f5f0e5; border: 1px solid #dbcdb2; border-radius: 3px; }
 .chapter-buttons button:hover { background: #f2e6cf; border-color: var(--gold); }
 .chapter-buttons span { font-size: 13px; font-variant-numeric: tabular-nums; color: #735320; }
 .details, .credit { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 24px; }

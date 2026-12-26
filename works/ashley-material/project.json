@@ -1,0 +1,122 @@
+{
+  "id": "ashley-material",
+  "order": 20,
+  "title": "二次元人物材质渲染",
+  "category": "Shader",
+  "tools": [
+    "UE5",
+    "HLSL"
+  ],
+  "featured": 2,
+  "hero": {
+    "order": 1,
+    "image": "actor"
+  },
+  "cover": "actor-lit",
+  "description": "重建人物的面部明暗、虹膜反光、服装质感与长发流焰。",
+  "role": "我在 UE5 中重建了角色的分区着色，分别控制面部、眼睛、头发与服装。调光时重点观察五官的辨识度和发丝的背光轮廓。",
+  "chapters": [
+    {
+      "at": 108,
+      "title": "角色着色"
+    },
+    {
+      "at": 134,
+      "title": "发梢流焰"
+    }
+  ],
+  "shots": [
+    {
+      "image": "actor-lit",
+      "title": "正面着色",
+      "caption": "观察面部阴影、白发亮部与金属饰件在同一光照下的区别。"
+    },
+    {
+      "image": "actor",
+      "title": "侧向光照",
+      "caption": "转动主光，背光发束保留底色，受光面沿发丝方向出现高光。"
+    },
+    {
+      "image": "light-l",
+      "title": "主光换侧",
+      "caption": "固定相机，移动主光，观察鼻影、刘海投影和面部明暗边界的变化。",
+      "compare": {
+        "image": "light-r",
+        "left": "光位 A",
+        "right": "光位 B"
+      }
+    },
+    {
+      "image": "sdf",
+      "title": "面部 SDF",
+      "caption": "白色区域显示面部受光范围。拖动分界线，查看 SDF 遮罩与面部最终着色的对应位置。",
+      "compare": {
+        "image": "light-l",
+        "left": "SDF 遮罩",
+        "right": "最终着色"
+      }
+    },
+    {
+      "image": "eyes-caustic",
+      "title": "眼部焦散",
+      "caption": "从虹膜下缘的焦散层切换到合成结果，观察角膜反光和眼神光的位置。",
+      "compare": {
+        "image": "eyes-reflect",
+        "left": "焦散层",
+        "right": "合成结果"
+      }
+    },
+    {
+      "image": "actor-mask",
+      "title": "发丝分区",
+      "caption": "在同一视角切换遮罩与着色结果，查看发束的高光分区。",
+      "compare": {
+        "image": "actor-lit",
+        "left": "遮罩",
+        "right": "着色"
+      }
+    },
+    {
+      "image": "hair-off",
+      "title": "长发流焰",
+      "caption": "对照开启流焰前后的背面轮廓，观察中段和发梢的覆盖范围。",
+      "compare": {
+        "image": "hair-on",
+        "left": "关闭",
+        "right": "开启"
+      },
+      "portrait": true
+    },
+    {
+      "image": "actor-warm",
+      "title": "暖色轮廓光",
+      "caption": "近距离观察碎发的轮廓以及灯光颜色对皮肤、发片和眼睛的影响。",
+      "portrait": true
+    },
+    {
+      "image": "hair-fire",
+      "title": "卷焰细节",
+      "caption": "较细的高亮纹路沿卷焰移动，在发束外缘形成短拖尾。",
+      "portrait": true
+    }
+  ],
+  "notes": [
+    [
+      "脸部阴影跟随光向",
+      "用手绘分区和面部 SDF 塑造明暗边界，再叠加刘海投影。鼻侧高光、鼻底阴影和下唇亮部独立控制，避免转光时五官一起落入暗部。"
+    ],
+    [
+      "把眼睛与服装分层",
+      "角膜反光、虹膜视差与下缘焦散分别响应视线和光向。白布用可调底色控制明暗，金属饰件则更多地保留引擎反射。"
+    ],
+    [
+      "让火焰跟着发束走",
+      "在发束中段和末梢挂接火焰序列与拖尾，用预乘混合处理焰体边缘。调节亮纹宽度和透明度，减少发片叠加造成的过曝。"
+    ]
+  ],
+  "credit": "模型、贴图和基础动作来自既有 Ashley 角色素材。我负责 UE5 材质、光照响应及发焰效果。",
+  "skill": {
+    "name": "角色着色",
+    "tools": "UE5 · 材质编辑器 · HLSL"
+  }
+}

@@ -1,3 +1,8 @@
+import reel from './reel.json';
+
+export const timecode = (seconds: number) =>
+  [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
+
 export const personalInfo = {
   name: 'd-reaming',
   realName: '宣梦浩',
@@ -9,13 +14,10 @@ export const personalInfo = {
   email: '1342248741@qq.com',
   github: 'https://github.com/d-reaming',
   resume: import.meta.env.BASE_URL + 'resume.pdf',
-  reel: 'BV146ksz3Eou',
-  duration: '03:29',
+  reel: reel.bvid,
+  duration: timecode(reel.seconds),
 };
 
-export function videoLink(at = 0) {
-  return 'https://www.bilibili.com/video/' + personalInfo.reel + '/?t=' + at;
+export function videoLink(at = 0, bvid = personalInfo.reel) {
+  return 'https://www.bilibili.com/video/' + bvid + '/?t=' + at;
 }
-
-export const timecode = (seconds: number) =>
-  [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');

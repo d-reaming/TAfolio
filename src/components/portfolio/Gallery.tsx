@@ -14,7 +14,7 @@ interface FrameProps {
 
 function Frame({ shot, split, setSplit, zoom }: FrameProps) {
   const compare = shot.compare;
-  const portrait = shot.image.startsWith('hair-') || shot.image === 'actor-warm';
+  const portrait = shot.portrait;
   return <div className={'frame' + (compare ? ' comparison' : '') + (portrait && zoom ? ' portrait' : '')}>
     <img src={imageUrl(shot.image)} alt={shot.title + (compare ? ' · ' + compare.left : '')} />
     {compare && <>
@@ -48,7 +48,7 @@ export default function Gallery({ shots }: { shots: Shot[] }) {
     }
   }
 
-  const controls = <div className="gallery-caption">
+  const controls = shots.length === 1 ? <div className="gallery-caption"><p>{shot.title}</p></div> : <div className="gallery-caption">
     <button className="icon-button" aria-label="上一张图片" onClick={() => move(-1)}><ChevronLeft size={18} /></button>
     <p aria-live="polite"><span>{index + 1} / {shots.length}</span>{shot.title}</p>
     <button className="icon-button" aria-label="下一张图片" onClick={() => move(1)}><ChevronRight size={18} /></button>
@@ -58,11 +58,11 @@ export default function Gallery({ shots }: { shots: Shot[] }) {
     <Frame shot={shot} split={split} setSplit={setSplit} zoom={() => setLarge(true)} />
     {controls}
     <p className="caption">{shot.caption}</p>
-    <div className="shot-list">
+    {shots.length > 1 && <div className="shot-list">
       {shots.map((s, i) => <button key={s.title} aria-pressed={i === index} onClick={() => select(i)}>
         <span>{s.compare && <ArrowLeftRight size={13} />}{s.title}</span>
       </button>)}
-    </div>
+    </div>}
     {large && <Dialog label="放大查看" className="large-dialog" onClose={() => setLarge(false)}>
       <div className="dialog-head">
         {controls}

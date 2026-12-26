@@ -8,13 +8,17 @@
 .work-grid.highlights { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 62px 35px; }
 .highlights .project-card { grid-column: span 2; }
 .highlights .project-card:nth-child(-n+2) { grid-column: span 3; }
-.project-card { display: block; min-width: 0; }
+@media (min-width: 1025px) {
+  .highlights .project-card:only-child, .highlights .project-card:nth-child(3):last-child { grid-column: 2 / span 4; }
+  .highlights:has(> :nth-child(4):last-child) .project-card { grid-column: span 3; }
+}
+.project-card { display: block; min-width: 0; overflow-wrap: anywhere; }
 .cover { position: relative; overflow: hidden; border-radius: 3px; background: #e5e1d9; aspect-ratio: 16 / 9; isolation: isolate; }
 .cover::after { position: absolute; content: ""; inset: 0; box-shadow: inset 0 0 0 1px #10182e0c; border-radius: inherit; }
 .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .85s cubic-bezier(.22,.61,.36,1); }
 .card-shellfur img { object-position: 62% center; }
 .card-ashley-strafe .cover img { object-fit: contain; background-color: #09090b; }
-.card-info { padding-top: 20px; }
+.project-card .card-info { padding-top: 20px; }
 .work-meta { display: flex; align-items: center; gap: 12px; color: var(--gold); font: 500 12px/1.35 var(--sans); letter-spacing: .07em; }
 .folio-index { display: inline-flex; align-items: center; gap: 12px; font: italic 500 20px/1 var(--serif); font-variant-numeric: lining-nums; }
 .folio-index::after { content: ""; width: 26px; height: 1px; background: #baa67e; }
@@ -39,11 +43,11 @@
 .reel-poster .external { border-bottom: 1px solid #f0d39777; color: var(--warm); }
 .collection { padding-top: clamp(44px,4.3vw,74px); }
 .collection .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 29px; }
-.collection-title { display: flex; align-items: baseline; gap: 17px; }
+.collection-title { flex-shrink: 0; display: flex; align-items: baseline; gap: 17px; }
 .collection-title h1 { padding-left: 0; margin: 0; font-size: 34px; letter-spacing: .085em; }
 .collection-title small { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--gold); letter-spacing: .05em; }
 .filters { display: flex; gap: clamp(20px,2.7vw,44px); align-items: center; flex-wrap: wrap; }
-.filters button { position: relative; min-height: 44px; font-size: 15px; letter-spacing: .06em; color: var(--soft); }
+.filters button { overflow-wrap: anywhere; position: relative; min-height: 44px; font-size: 15px; letter-spacing: .06em; color: var(--soft); }
 .filters button::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: currentColor; transition: transform .3s; transform: scaleX(0); }
 .filters button:hover, .filters [aria-pressed="true"] { color: var(--gold); }
 .filters button:hover::after, .filters [aria-pressed="true"]::after { transform: scaleX(1); }
@@ -74,7 +78,7 @@
 }
 @media (max-width: 640px) {
   .work-grid, .work-grid.highlights { grid-template-columns: minmax(0, 1fr); gap: 38px; }
-  .card-info { padding-top: 15px; }
+  .project-card .card-info { padding-top: 15px; }
   .card-info .work-title { font-size: 20px; }
   .card-info p { font-size: 14px; margin-top: 6px; line-height: 1.75; }
   .work-meta { font-size: 11px; gap: 9px; }

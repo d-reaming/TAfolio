@@ -1,0 +1,58 @@
+{
+  "id": "realtime-3dgs",
+  "order": 60,
+  "title": "3DGS 实时交互与簇级破碎",
+  "category": "渲染",
+  "tools": [
+    "Unity",
+    "Compute Shader"
+  ],
+  "cover": "splat-cover",
+  "description": "让三维高斯点云受到局部冲击后破碎、重组，或沿波前产生涟漪。",
+  "role": "我在开源高斯点云渲染器上加入 GPU 动态变换，用体素哈希把没有网格拓扑的高斯点划成刚性簇，并制作场景配置工具和运行时面板。",
+  "shots": [
+    {
+      "image": "splat-break",
+      "title": "局部冲击",
+      "caption": "Break 模式下，冲击点附近的高斯簇发生位移。右上角面板显示该帧为 76 FPS。"
+    },
+    {
+      "image": "splat-before",
+      "title": "初始场景",
+      "caption": "Idle 模式，面板记录 1,495,461 个高斯点与 10,003 个簇，该帧为 71 FPS。"
+    },
+    {
+      "image": "splat-after",
+      "title": "恢复场景",
+      "caption": "切回涟漪模式，观察墙面、玩具和地板恢复后的空间位置。"
+    },
+    {
+      "image": "splat-wave",
+      "title": "涟漪形变",
+      "caption": "用解析波形改变局部位置，观察波前通过室内物体时的连续扭曲。"
+    }
+  ],
+  "notes": [
+    [
+      "在 GPU 解码后介入",
+      "保留高斯资产的原始存储格式，在解码后加入位移和旋转，避免先将整个场景转换成网格。"
+    ],
+    [
+      "按簇处理破碎和重组",
+      "记录每个点的簇编号和局部坐标，冲击时更新簇变换，再还原成员位置。刚性簇减少了需要模拟的对象数量，簇内部则保持相对静止。"
+    ],
+    [
+      "录屏中的帧率",
+      "工程测试平台为 RTX 4060、DX12、Unity 6000.5.6f1 与 URP 17.5。面板显示场景共 1,495,461 点、10,003 簇。静止与冲击截图的 71 和 76 FPS 是两个瞬时读数，未统计平均帧率、每帧可见点数或内部渲染分辨率。"
+    ]
+  ],
+  "credit": "渲染基座来自 Aras Pranckevičius 的 UnityGaussianSplatting。动态变换、体素聚类与交互工具由我扩展。",
+  "source": {
+    "label": "UnityGaussianSplatting",
+    "url": "https://github.com/aras-p/UnityGaussianSplatting"
+  },
+  "skill": {
+    "name": "GPU 交互",
+    "tools": "Unity · Compute Shader · 3DGS"
+  }
+}

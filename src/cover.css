@@ -63,9 +63,9 @@
 .hero:not(.hero-cover) { background: #070a11; }
 .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 56%; }
 .hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#081326d9, #0b183273 40%,transparent 83%), linear-gradient(0deg,#040b1ada,transparent 33%); }
-.hero-ashley-material .hero-art img { width: 82%; margin-left: 28%; object-position: center 14%; mask-image: linear-gradient(90deg, transparent, #000 29%); }
-.hero-lava-study .hero-art img { width: 86%; margin-left: auto; object-position: center 46%; }
-.study-info { isolation: isolate; }
+[data-project="ashley-material"] .hero-art img { width: 82%; margin-left: 28%; object-position: center 14%; mask-image: linear-gradient(90deg, transparent, #000 29%); }
+[data-project="lava-study"] .hero-art img { width: 86%; margin-left: auto; object-position: center 46%; }
+.study-info { isolation: isolate; overflow-wrap: anywhere; max-width: 100%; }
 .study-info h2 { margin: 19px 0 24px; font-size: clamp(38px, 3vw, 56px); font-weight: 500; }
 .study-info a { border-bottom: 1px solid #ddbf8d; padding: 0 0 4px; letter-spacing: .1em; gap: 18px; }
 @keyframes settle { from { transform: translateY(9px); } to { transform: none; } }
@@ -76,7 +76,7 @@
   .hero-bio h1 { font-size: clamp(94px, 11.45vw, 116px); margin-block: .07em .045em; }
   .hero-bio .hero-actions { margin-top: 25px; }
   .byline { font-size: 16px; }
-  .hero-ashley-material .hero-art img { width: 100%; margin-left: 23%; }
+  [data-project="ashley-material"] .hero-art img { width: 100%; margin-left: 23%; }
 }
 @media (max-width: 740px) {
   .hero { height: clamp(465px, 74svh, 720px); }
@@ -100,10 +100,10 @@
   .slide-controls svg { width: 18px; }
   .hero .slide-controls, .hero .motion-control, .hero .scroll-down { bottom: 16px; }
   .hero .scroll-down { display: none; }
-  .hero-ashley-material .hero-art img, .hero-lava-study .hero-art img { width: 100%; margin: 0; mask-image: none; object-position: 39% top; }
-  .hero-lava-study .hero-art img { object-position: 91% top; height: 80%; mask-image: linear-gradient(0deg, transparent 0, black 25%); }
+  [data-project="ashley-material"] .hero-art img, [data-project="lava-study"] .hero-art img { width: 100%; margin: 0; mask-image: none; object-position: 39% top; }
+  [data-project="lava-study"] .hero-art img { object-position: 91% top; height: 80%; mask-image: linear-gradient(0deg, transparent 0, black 25%); }
   .hero-art::after { background: linear-gradient(0deg, #080f21f2 5%, #0813289e 33%, transparent 75%); }
-  .study-info { position: absolute; bottom: 18%; }
+  .study-info { position: absolute; bottom: 18%; max-width: calc(100% - 2 * var(--gutter)); }
   .study-info h2 { font-size: clamp(26px, 6.3vw, 35px); margin-block: 12px; }
 }
 @media (max-height: 690px) and (max-width: 740px) {
