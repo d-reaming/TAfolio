@@ -92,6 +92,7 @@
 .bottom-bar { justify-content: end; gap: 12px; padding-top: 25px; }
 .form-column .bottom-bar { margin-top: 28px; border-top: 1px solid var(--line); }
 .proof { position: sticky; top: 108px; max-height: calc(100dvh - 128px); overflow-y: auto; scrollbar-width: thin; }
+.proof .project-card .work-title { padding-right: 4px; }
 .proof-heading { margin-bottom: 20px; gap: 14px; justify-content: space-between; }
 .proof-heading h2 { font-size: 18px; flex: none; }
 .proof-heading span { font-size: 13px; color: var(--gold); overflow-wrap: anywhere; }
